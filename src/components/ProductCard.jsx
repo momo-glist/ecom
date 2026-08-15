@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
+import { useCard } from "../context/CardContext";
 
 export default function ProductCard({ product }) {
+  const { addCard, cardItems } = useCard();
+  const productInCard = cardItems.find((item) => item.id === product.id);
+
+  const productQuantityLabel = productInCard ? `${productInCard.quantity}` : "";
   return (
     <div className="product-card">
       <img
@@ -19,7 +24,12 @@ export default function ProductCard({ product }) {
             View details
           </Link>
 
-          <button className="btn btn-primary">Add to cart</button>
+          <button
+            className="btn btn-primary"
+            onClick={() => addCard(product.id)}
+          >
+            Add to cart {productQuantityLabel}
+          </button>
         </div>
       </div>
     </div>
